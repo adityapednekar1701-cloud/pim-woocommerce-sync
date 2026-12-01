@@ -5,9 +5,10 @@ A Product Information Management (PIM) REST API built with **Java 21 & Spring Bo
 > **Important:** by default the app runs in **mock mode**. The AI and the WooCommerce store are both simulated, so it works offline with no API keys. Nothing reaches a real model or a real store until you switch the modes in [Configuration](#configuration).
 
 **Project links**
-- Implementation plan and planning video: `<add link>`
-- Process / demo video: `<add link>`
-- AI usage log: [docs/AI_USAGE.md](docs/AI_USAGE.md)
+- Implementation plan and planning video:
+https://drive.google.com/file/d/12yAIx14RGwcuq1V8XcYwtYw2HgxRzNWm/view?usp=sharing
+- Process / demo video: https://drive.google.com/file/d/1Cm2opjUiGC8TL2iWpVmjLoe2N7x3n8qP/view?usp=sharing
+- AI usage log: https://github.com/adityapednekar1701-cloud/pim-woocommerce-sync/blob/main/AI.md
 
 ---
 
@@ -137,7 +138,7 @@ product → build prompt → LLM → parse JSON → validate rules
 
 1. Clone the repository:
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/adityapednekar1701-cloud/pim-woocommerce-sync/
    cd pim-woocommerce-sync
    ```
 2. Start the app:
@@ -248,7 +249,7 @@ export LLM_API_KEY=<your-key>
 
 ## How AI was used to build this
 
-See [docs/AI_USAGE.md](docs/AI_USAGE.md) for the full log.
+https://github.com/adityapednekar1701-cloud/pim-woocommerce-sync/blob/main/AI.md
 
 - **Tools used:** `<e.g. Claude, Copilot, Cursor>`
 - **Where it helped:** `<e.g. design review, test scenarios, WireMock cases, documentation>`
@@ -258,7 +259,7 @@ See [docs/AI_USAGE.md](docs/AI_USAGE.md) for the full log.
 ---
 
 ## Known limitations and future improvements
-- **WooCommerce verification:** sync, Basic Auth and retry behaviour are verified against **WireMock**, not a live WordPress store. `<update this line if you test a real store>`
+- **WooCommerce verification:** sync, Basic Auth and retry behaviour are verified against **WireMock**, not a live WordPress store. 
 - **Single-step agent:** the agent has no tools and does not plan. A future version could add a groundedness check, for example flagging numbers or units in the output that are not in the input.
 - **Attribute handling:** enrichment replaces the product's attributes with the model's normalised ones. Raw attributes are not kept separately.
 - **Retry edge case:** if a create request times out after WooCommerce already created the product, the retry can end in `FAILED`. The next sync recovers it through the SKU lookup.
