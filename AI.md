@@ -8,7 +8,7 @@ This project was built with AI tools as accelerators for planning, code generati
 | :--- | :--- |
 | **Claude** | Planning the design, generating code and tests, and reviewing the code against the hackathon scoring criteria |
 | **ChatGPT** | Writing and polishing the README |
-| **External LLM API (`<Groq / Grok, confirm which>`)** | The live model inside the product: it powers the enrichment agent in `live` mode |
+| **External LLM API (Grok)** | The live model inside the product: it powers the enrichment agent in `live` mode |
 
 ## How AI helped
 
@@ -33,8 +33,27 @@ The product uses AI itself, not only during development. The `EnrichmentAgent` t
 
 **Mock vs live:** by default the app uses a mock LLM so it runs offline. The mock deliberately gives a bad first answer for `DEMO-` SKUs so the retry is easy to demo. That behaviour is simulated. The same loop was also tested against a real model.
 
-**Live test:** provider and model `<name>`, attempts needed `<number>`. `<attach a screenshot or log snippet>`.
 
 ## What I verified myself
-- Ran `./mvnw test`: `<result, e.g. BUILD SUCCESS, X tests passed>`
-- Ran the enrichment agent against the live LLM API: `<result>`
+- Ran `./mvnw test`: BUILD SUCCESS, 17 tests passed, 0 failures
+- Ran the enrichment agent against the live LLM API: ![Live enrichment run against Groq](image.png)
+
+
+#Prompts used
+### 1. External API Contract Research (WooCommerce REST v3)
+* **Goal:** Verify exact WooCommerce REST API v3 endpoints, authentication, and JSON payload rules before designing the integration layer.
+* **Prompt:**
+  > *"Summarize the official WooCommerce REST API v3 `/wp-json/wc/v3/products` request and response schema for `GET ?sku=`, `POST`, and `PUT`, including HTTP Basic Auth rules. Clarify how simple products represent custom attributes versus tags/categories."*
+* **Outcome:** Identified that `attributes` require an array of `{name, visible, options}` objects, whereas `tags` and `categories` require pre-existing numeric term IDs—leading to a deliberate v1 scope decision to omit string tags from the outbound payload.
+
+### 2. Genarate Project Design Patterns
+* **Goal:** Generate a clean, layered Spring Boot 3 (Java 21) skeleton with zero-dependency local execution.
+* **Prompt:**
+  > *"Scaffold a Spring Boot 3 (Java 21) PIM service using Spring Web, Data JPA, H2, Bean Validation, and Springdoc OpenAPI. Enforce constructor injection and two core interfaces: `LlmProvider` (Strategy pattern) and `WooCommerceClient` (Adapter pattern), both defaulting to offline mock implementations via `application.properties` so evaluators need zero API keys."*
+* **Outcome:** Produced clean separation across `controller`, `service`, `agent`, `integration/woocommerce`, and `repository` packages.
+
+### 3. Agentic Enrichment Loop & Prompt-Injection Defense
+* **Goal:** Build a self-correcting enrichment pipeline rather than a single one-shot LLM call.
+* **Prompt:**
+  > *"Implement `EnrichmentAgent` with a Generate -> Validate -> Self-Correct loop (max 3 attempts). Validate LLM JSON via `EnrichmentValidator` (title <= 150 chars, description 40–2000 chars, no HTML tags, 2–8 lowercase tags). Feed validation errors back into the next prompt, sanitize product inputs against newline/marker injection, and fall back immediately on provider network errors."*
+* **Outcome:** Created `EnrichmentAgent`, `EnrichmentValidator`, and a deterministic `DEMO-` trigger in `MockLlmProvider` so self-correction is visible in logs and tests.

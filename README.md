@@ -243,20 +243,10 @@ export LLM_API_KEY=<your-key>
 
 **Run with local Ollama:** run `ollama pull llama3.1`, set `APP_LLM_MODE=live`, and keep the default base URL.
 
-**Live test result:** the enrichment agent was run against `<provider / model>` in live mode. `<add a screenshot or a short log snippet here, and note honestly how many attempts the real model needed>`.
-
----
 
 ## How AI was used to build this
 
 https://github.com/adityapednekar1701-cloud/pim-woocommerce-sync/blob/main/AI.md
-
-- **Tools used:** `<e.g. Claude, Copilot, Cursor>`
-- **Where it helped:** `<e.g. design review, test scenarios, WireMock cases, documentation>`
-- **Where I corrected it:** `<1-2 real examples, e.g. a prompt-sanitiser bug where nested markers could be rebuilt after removal, found in review and fixed with a loop>`
-- **AI inside the product:** the enrichment agent is a bounded generate → validate → self-correct loop (max 3 attempts) with a safe fallback.
-
----
 
 ## Known limitations and future improvements
 - **WooCommerce verification:** sync, Basic Auth and retry behaviour are verified against **WireMock**, not a live WordPress store. 
